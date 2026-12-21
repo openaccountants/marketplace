@@ -9,7 +9,7 @@
     {
       "name": "openaccountants",
       "source": "./plugins/openaccountants",
-      "description": "Tax and accounting skills for 190+ jurisdictions, each with its official source and its approval status.",
+      "description": "Look up local accounting and tax Guides, check filing dates and work through draft accounting entries, payroll and bank imports.",
       "category": "tax-accounting"
     }
   ],

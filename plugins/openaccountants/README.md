@@ -1,28 +1,30 @@
-# OpenAccountants for Claude Code
+# OpenAccountants for Claude
 
-Tax and accounting skills for 190+ jurisdictions. Each skill sets out the method for a tax task, names the official source for its figures, and says whether a licensed accountant has approved it.
-
-The plugin connects Claude Code to the OpenAccountants server (`https://www.openaccountants.com/api/mcp`) and adds one skill and three commands.
+Ask about an accounting entry, business or personal tax, VAT and sales tax, payroll, filing deadlines or bank imports. Include the country and period when known. Claude can choose one of six workflows from your question. A separate Guide finder covers availability and reviewer questions.
 
 ## Install
+
+In Claude, open **Explore → Plugins → Add → Upload plugin** and select the plugin ZIP from [Releases](https://github.com/openaccountants/marketplace/releases). Choose the workflows-only ZIP if you already use the OpenAccountants connector, or the full plugin to include the server. Enable the plugin and follow any connection prompts.
+
+The full plugin includes the commands below. The workflows-only download contains just the six workflows for your existing connector. Install one edition.
+
+In Claude Code run these commands.
 
 ```bash
 claude plugin marketplace add openaccountants/marketplace
 claude plugin install openaccountants@OpenAccountants
 ```
 
-## Commands
+Try “How should a UK company account for annual insurance paid upfront?” or “Do I charge VAT when I invoice a business abroad?” You can also use `/openaccountants:start` for a question and `/openaccountants:skills` to find Guides.
 
-- `/start`: start a tax or accounting question and load the skills that answer it.
-- `/skills`: list the skills for a country, US state or subject.
-- `/review`: ask for a licensed accountant to review your working.
+## Scope and data
 
-Other apps (Claude.ai, ChatGPT, Cursor): see [openaccountants.com/connect](https://www.openaccountants.com/connect).
+OpenAccountants supplies research material. Claude prepares draft explanations and working papers. The remote server at https://www.openaccountants.com/api/mcp receives lookup arguments, including short topic summaries, jurisdiction and applicable period. Supported calculators receive relevant numerical inputs and return formula results. Requested EU VAT number checks send the number to VIES. Avoid putting private identifiers or unnecessary personal information in a request.
 
-## Not tax advice
+Each Guide’s approval applies only to its content. No licensed professional provides an individual opinion through the automated workflows. They do not file returns, post entries, move money or engage an accountant. Have a qualified professional check the case before relying on a draft for filing or another regulated decision.
 
-Answers are working papers, not filed returns. Have a qualified professional review them before you file.
+The optional `/openaccountants:review` command can send a working paper, jurisdiction, scenario and contact email to OpenAccountants after explicit confirmation. Any professional service requires a separate agreement with the professional on scope and fee.
 
-## License
+[Privacy](https://www.openaccountants.com/privacy) · [Terms](https://www.openaccountants.com/terms) · [Support](https://www.openaccountants.com/contact)
 
-MIT for this plugin. Skill content: see [openaccountants/openaccountants](https://github.com/openaccountants/openaccountants).
+The plugin is distributed under the MIT license. The [Guide library](https://github.com/openaccountants/openaccountants) has its own licensing terms.
