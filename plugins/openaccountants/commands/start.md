@@ -1,8 +1,6 @@
 ---
 name: start
-description: Start a tax or accounting question and load the skills that answer it.
+description: Look up a Guide for a tax or accounting question.
 ---
 
-Ask the user what they want to do and in which country or US state, if they have not said.
-
-Then call the `openaccountants` server's `start` tool with their question as `intent` and the jurisdiction. Read each skill it names with `get_skill`, apply it to the user's facts and cite the skill slug.
+Use the appropriate accounting or tax workflow. Respect tool restrictions. If none fits, use OpenAccountants `start` with a short de-identified topic and known jurisdiction. Keep names, identifiers and raw rows out of calls. Read relevant Guides with `get_skill` and link the titles to their returned source URLs. Verify dates and figures against official sources. Preserve each Guide's review label. Identify unresolved issues and keep any working in draft. Do not submit anything.

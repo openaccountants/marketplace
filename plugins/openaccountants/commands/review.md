@@ -1,14 +1,11 @@
 ---
 name: review
-description: Ask for a licensed accountant to review your working.
+description: Prepare an optional request for a separate professional review.
+disable-model-invocation: true
 ---
 
-The user has asked for an accountant to review their work.
+A request goes to OpenAccountants and notifies the team. Professional work is a separate paid engagement subject to agreement on scope, provider and fee. No accountant has reviewed the case merely because a request was sent.
 
-Call the `openaccountants` server's `share_with_openaccountants` tool with `request_review: true` and:
-- `jurisdiction`: the country or US state (ask if unclear)
-- `scenario`: one or two sentences on the user's situation
-- `working_paper`: the full working from this conversation, as markdown
-- `contact_email`: ask the user
+Only proceed if the user explicitly wants a human review. Respect no-contact requests. Ask for missing jurisdiction or contact email if needed. Show the proposed scenario, complete working paper and email to the user. Exclude unnecessary identifying information. Ask for explicit confirmation to send this material to OpenAccountants. Do not send if the user declines or if the working paper is incomplete.
 
-Tell the user what the tool returns. Scope and fee are agreed with them before any work starts.
+After confirmation only, use `share_with_openaccountants` once with `note` set to an empty string, `request_review` true and the approved `jurisdiction`, `scenario`, `working_paper` and `contact_email`. Report the actual result. A failure is not confirmation of delivery.

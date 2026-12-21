@@ -1,8 +1,6 @@
 ---
 name: skills
-description: List the OpenAccountants skills for a country, US state or subject.
+description: Find available accounting and tax Guides for a place or subject.
 ---
 
-Ask which country, US state or subject the user means, if they have not said.
-
-Call the `openaccountants` server's `search_skills` tool with only `jurisdiction` (and `domain` if given) to list the skills. Show them as a numbered list of slug and one-line description.
+Respect tool restrictions. Use OpenAccountants `start` with the requested topic and jurisdiction. Ask for the place if needed. Omit personal details. List relevant Guide titles from the returned menu or suggested list. If no entry fits, say so. Use `get_skill` for current approval details or source links when requested.
